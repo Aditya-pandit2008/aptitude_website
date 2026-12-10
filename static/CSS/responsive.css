@@ -138,6 +138,25 @@ h1, h2, h3, .app-topbar__title, .app-topbar__name {
    otherwise the FA icon shows). Kept subtle. */
 .hamburger__icon { line-height: 1; }
 
+/* Visible close control inside the off-canvas sidebar */
+.sidebar-close {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(77, 71, 66, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #4d4742;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 2;
+}
+
 /* ─────────────────────────────────────────────────────────────────────────
    3. GLOBAL INTERACTIONS  (page fade-in, card lift, button states, focus)
    These apply to elements that already exist on every page.
@@ -308,90 +327,50 @@ button, a { -webkit-tap-highlight-color: rgba(0,0,0,0.06); touch-action: manipul
   /* Body should not scroll while sidebar open */
   body.sidebar-open { overflow: hidden; }
 
-  /* Generic sidebar becomes off-canvas */
-  .container,
-  .admin-container {
-    flex-direction: column;
-  }
+  /* Never let a mobile page create sideways document scrolling. */
+  html, body { max-width: 100%; overflow-x: hidden; }
+  img, video, canvas, svg { max-width: 100%; }
 
-  .sidebar,
-  .admin-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    height: 100dvh;
-    width: 280px;
-    max-width: 85vw;
-    z-index: 1100;
-    overflow-y: auto;
-    overflow-x: hidden;
-    transform: translateX(-105%);
-    transition: transform .32s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
-    padding-top: 16px;
+  .app-topbar {
+    min-height: 64px;
+    box-sizing: border-box;
   }
-  .sidebar.is-open,
-  .admin-sidebar.is-open,
-  .sidebar.show {
-    transform: translateX(0);
-  }
+  .app-topbar__title { max-width: 48vw; }
+  .sidebar-close { display: inline-flex; }
+  .shared-sidebar .logo { padding-right: 52px; }
 
-  /* Make menu items full-width & bigger tap targets on touch */
-  .sidebar .menu li,
-  .sidebar .bottom-item,
-  .sidebar .profile,
-  .admin-sidebar .admin-menu-item {
-    padding-top: 14px;
-    padding-bottom: 14px;
-  }
-
-  /* Main content takes full width */
   .main-content,
-  .admin-main {
+  .admin-main,
+  .admin-content,
+  .profile-container,
+  .settings-layout {
+    min-width: 0;
     width: 100%;
-    padding: 18px 16px 40px;
+    box-sizing: border-box;
   }
-  .admin-content { padding: 18px 16px 40px; }
 
-  /* Dashboard stat grid → 2 cols on tablet */
-  .stats { grid-template-columns: repeat(2, 1fr) !important; }
-
-  /* Progress / reward sections span full width */
-  .progress-section { width: 100% !important; max-width: none !important; }
-
-  /* Settings two-column → stacked */
-  .settings-layout { grid-template-columns: 1fr !important; }
-  .settings-nav {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
+  form, fieldset, .form-group, .input-group { min-width: 0; }
+  input, select, textarea { max-width: 100%; box-sizing: border-box; }
+  .table-wrap, .data-table, [role="table"] { max-width: 100%; overflow-x: auto; }
 }
 
 @media (max-width: 575.98px) {
-  /* Single column for stat grids */
-  .stats,
-  .profile-stats,
-  .stats-grid,
-  .dashboard-stats { grid-template-columns: 1fr !important; }
+  .app-topbar { padding: 8px 12px; min-height: 60px; }
+  .app-topbar .topbar-help { width: 44px; height: 44px; justify-content: center; padding: 0; }
+  .app-topbar .topbar-help .help-label { display: none; }
+  .app-topbar__brand { gap: 6px; }
+  .app-topbar__title { max-width: 40vw; }
 
-  /* Headings readable */
-  .main-content h1,
-  .page-header h1,
-  .profile-header h1 { font-size: 26px !important; }
+  .main-content,
+  .admin-main,
+  .admin-content { padding: 16px 12px 32px; }
 
-  .settings-nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .pref-row,
-  .form-row { grid-template-columns: 1fr !important; }
-
-  /* Tables: force horizontal scroll wrapper visible */
-  .table-wrap { overflow-x: auto; }
-
-  /* Card grids one column */
-  .charts-row,
-  .reward-cards { grid-template-columns: 1fr !important; }
-  .reward-card { width: 100% !important; }
+  .grid, .cards, .card-grid,
+  .activity-grid, .leaderboard-grid,
+  .interview-grid, .company-grid,
+  .resource-grid, .challenge-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* Honour users who prefer reduced motion */

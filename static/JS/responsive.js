@@ -100,6 +100,15 @@
     // Keep all injected mobile UI for mobile only. Desktop nav should keep native layout.
     var isMobileLayout = window.matchMedia('(max-width: 991.98px)').matches;
     if (!isMobileLayout) {
+      var mobileLayoutQuery = window.matchMedia('(max-width: 991.98px)');
+      var activateMobileLayout = function (event) {
+        if (event.matches) window.location.reload();
+      };
+      if (mobileLayoutQuery.addEventListener) {
+        mobileLayoutQuery.addEventListener('change', activateMobileLayout);
+      } else if (mobileLayoutQuery.addListener) {
+        mobileLayoutQuery.addListener(activateMobileLayout);
+      }
       return;
     }
 
@@ -116,6 +125,16 @@
 
     var isAdmin = sidebar.classList.contains('admin-sidebar');
     if (isAdmin) document.body.classList.add('admin-body');
+
+    // Add a visible close button inside every off-canvas sidebar.
+    if (!sidebar.querySelector('.sidebar-close')) {
+      var sidebarClose = document.createElement('button');
+      sidebarClose.type = 'button';
+      sidebarClose.className = 'sidebar-close';
+      sidebarClose.setAttribute('aria-label', 'Close menu');
+      sidebarClose.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+      sidebar.insertBefore(sidebarClose, sidebar.firstChild);
+    }
 
     // Build top bar
     var topbar = document.createElement('header');
@@ -277,6 +296,14 @@
     }
     AptiUI.openSidebar = openSidebar;
     AptiUI.closeSidebar = closeSidebar;
+
+    var sidebarClose = sidebar.querySelector('.sidebar-close');
+    if (sidebarClose) {
+      sidebarClose.addEventListener('click', function () {
+        closeSidebar();
+        ham.focus();
+      });
+    }
 
     ham.addEventListener('click', function () {
       if (sidebar.classList.contains('is-open') || sidebar.classList.contains('show')) {
