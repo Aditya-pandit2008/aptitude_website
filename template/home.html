@@ -8,6 +8,7 @@
     <title>Home - Aptitude Test | Placement Preparation</title>
     <link rel="stylesheet" href="/static/CSS/home.css" />
     <link rel="stylesheet" href="/static/CSS/responsive.css" />
+    <link rel="stylesheet" href="/static/CSS/professional-pages.css" />
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       rel="stylesheet"
@@ -19,16 +20,11 @@
   </head>
 
   <body>
-    <!-- Animated background particles -->
-    <div class="particles" id="particles">
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-
     <!-- HEADER -->
     <header id="main-header">
       <div class="logo">
-        <img src="/images/Apti-logo.png" alt="Aptitude Test Logo" class="logo-img" />
+        <!-- Replaced logo image with text brand -->
+        <span class="brand-name" style="display:inline-block;font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:800;letter-spacing:-1.5px;color:#4d4742;line-height:1;">Aptifly</span>
       </div>
 
       <nav id="main-nav">
@@ -54,7 +50,7 @@
 
       <div class="left-content">
         <div class="hero-badge">
-          <i class="fas fa-star"></i> #1 Aptitude Platform for Placements
+          <i class="fas fa-star"></i> Placement Practice Platform
         </div>
         <h1>
           Improve Speed,<br />
@@ -62,8 +58,8 @@
           <span class="highlight">with Daily Practice.</span>
         </h1>
         <p class="hero-sub">
-          Master aptitude, reasoning &amp; problem-solving with AI-powered questions
-          designed for top placement tests.
+          Master aptitude, reasoning and problem-solving with structured practice
+          designed for placement tests.
         </p>
 
         <div class="hero-btns">
@@ -79,15 +75,11 @@
         <div class="trust-row">
           <div class="trust-item">
             <i class="fas fa-users"></i>
-            <span>10,000+ Students</span>
+            <span>Placement preparation</span>
           </div>
           <div class="trust-item">
             <i class="fas fa-question-circle"></i>
-            <span>500+ Questions</span>
-          </div>
-          <div class="trust-item">
-            <i class="fas fa-trophy"></i>
-            <span>95% Success Rate</span>
+            <span>Timed assessments</span>
           </div>
         </div>
       </div>
@@ -101,24 +93,21 @@
         <!-- Review Box 1 -->
         <div class="review-box review1">
           <div class="user"><i class="fas fa-user-graduate"></i></div>
-          <p>Amazing platform! Helped me ace my placement test!</p>
-          <div class="stars">★★★★★</div>
+          <p>Topic-wise practice for structured preparation.</p>
           <span class="reviewer-name">Priya S.</span>
         </div>
 
         <!-- Review Box 2 -->
         <div class="review-box review2">
           <div class="user"><i class="fas fa-user-tie"></i></div>
-          <p>Excellent explanations. Improved my speed significantly!</p>
-          <div class="stars">★★★★★</div>
+          <p>Clear explanations and measurable progress.</p>
           <span class="reviewer-name">Rahul M.</span>
         </div>
 
         <!-- Review Box 3 -->
         <div class="review-box review3">
           <div class="user"><i class="fas fa-user-check"></i></div>
-          <p>Best aptitude prep tool for job seekers!</p>
-          <div class="stars">★★★★★</div>
+          <p>Practice and revision for placement tests.</p>
           <span class="reviewer-name">Anjali K.</span>
         </div>
       </div>
@@ -139,12 +128,6 @@
           <div class="stat-label">Practice Questions</div>
         </div>
         <div class="stat-divider"></div>
-        <div class="stat-item" data-count="95">
-          <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
-          <div class="stat-number" id="stat-success">0</div>
-          <div class="stat-label">% Success Rate</div>
-        </div>
-        <div class="stat-divider"></div>
         <div class="stat-item" data-count="50">
           <div class="stat-icon"><i class="fas fa-building"></i></div>
           <div class="stat-number" id="stat-companies">0</div>
@@ -157,17 +140,17 @@
     <section class="features">
       <div class="feature-box reveal">
         <div class="feature-icon-wrap">
-          <span>🎯</span>
+          <span><i class="fas fa-layer-group"></i></span>
         </div>
         <div class="feature-text">
-          <h4>AI-Generated Questions</h4>
+          <h4>Topic Practice</h4>
           <p>FOR EVERY TOPIC</p>
         </div>
       </div>
 
       <div class="feature-box reveal">
         <div class="feature-icon-wrap">
-          <span>📚</span>
+          <span><i class="fas fa-book-open"></i></span>
         </div>
         <div class="feature-text">
           <h4>Step-by-Step</h4>
@@ -177,7 +160,7 @@
 
       <div class="feature-box reveal">
         <div class="feature-icon-wrap">
-          <span>🏆</span>
+          <span><i class="fas fa-bullseye"></i></span>
         </div>
         <div class="feature-text">
           <h4>Achieve Your Goals</h4>
@@ -187,7 +170,7 @@
 
       <div class="feature-box reveal">
         <div class="feature-icon-wrap">
-          <span>📊</span>
+          <span><i class="fas fa-chart-line"></i></span>
         </div>
         <div class="feature-text">
           <h4>Track Progress</h4>
@@ -204,32 +187,32 @@
 
       <div class="category-container">
         <div class="card reveal-card" style="--delay:0s">
-          <div class="card-icon">💻</div>
+          <div class="card-icon"><i class="fas fa-code"></i></div>
           <div class="card-label">DSA</div>
           <div class="card-sub">Data Structures</div>
         </div>
         <div class="card reveal-card" style="--delay:0.1s">
-          <div class="card-icon">⚡</div>
+          <div class="card-icon"><i class="fas fa-code"></i></div>
           <div class="card-label">C++</div>
           <div class="card-sub">Programming</div>
         </div>
         <div class="card reveal-card" style="--delay:0.2s">
-          <div class="card-icon">🏛️</div>
+          <div class="card-icon"><i class="fas fa-code"></i></div>
           <div class="card-label">UPSC</div>
           <div class="card-sub">Civil Services</div>
         </div>
         <div class="card reveal-card" style="--delay:0.3s">
-          <div class="card-icon">🐍</div>
+          <div class="card-icon"><i class="fas fa-code"></i></div>
           <div class="card-label">PYTHON</div>
           <div class="card-sub">Programming</div>
         </div>
         <div class="card reveal-card" style="--delay:0.4s">
-          <div class="card-icon">☕</div>
+          <div class="card-icon"><i class="fas fa-code"></i></div>
           <div class="card-label">JAVA</div>
           <div class="card-sub">Programming</div>
         </div>
         <div class="card reveal-card" style="--delay:0.5s">
-          <div class="card-icon">🔌</div>
+          <div class="card-icon"><i class="fas fa-code"></i></div>
           <div class="card-label">ECS</div>
           <div class="card-sub">Electronics</div>
         </div>
@@ -253,7 +236,7 @@
           <div class="step-number">02</div>
           <div class="step-icon"><i class="fas fa-brain"></i></div>
           <h3>Practice Daily</h3>
-          <p>Solve topic-wise aptitude questions with AI-generated explanations and timed tests.</p>
+          <p>Solve topic-wise aptitude questions with clear explanations and timed practice tests.</p>
         </div>
         <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
         <div class="step reveal">
@@ -322,7 +305,7 @@
     <section class="cta-banner">
       <div class="cta-content">
         <h2>Ready to Crack Your Placement?</h2>
-        <p>Join 10,000+ students already preparing with us. Start free today!</p>
+        <p>Start practicing today and build a consistent preparation routine.</p>
         <div class="cta-btns">
           <a href="/signup" class="primary-btn large-btn">
             <i class="fas fa-bolt"></i> Start Free Now
@@ -338,7 +321,8 @@
     <footer>
       <div class="footer-top">
         <div class="footer-brand">
-          <img src="/images/Apti-logo.png" alt="Aptitude Test Logo" class="footer-logo-img" />
+          <!-- Replaced logo image with text brand -->
+          <span class="brand-name" style="display:inline-block;font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:800;letter-spacing:-1.5px;color:#4d4742;line-height:1;">Aptifly</span>
           <p class="footer-tagline">Your shortcut to placement success.</p>
           <div class="footer-socials">
             <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
