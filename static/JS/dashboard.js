@@ -31,7 +31,14 @@
   async function loadDashboard() {
     try {
       const data = await apiGet('/api/v1/dashboard/');
+        function renderReadiness(r) {
+    setText('readiness-overall',   `${Math.round(r.overall_percentage || 0)}%`);
+    setText('readiness-aptitude',  `${Math.round(r.aptitude_score || 0)}%`);
+    setText('readiness-coding',    `${Math.round(r.coding_score || 0)}%`);
+    setText('readiness-interview', `${Math.round(r.interview_score || 0)}%`);
+  }
       renderStats(data);
+      renderReadiness(data.readiness || {});
       renderTopics(data.category_breakdown || []);
       renderAttempts(data.recent_attempts || []);
       renderRecommendations(data);
