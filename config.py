@@ -45,11 +45,7 @@ class Config:
             "SQLite data is ephemeral and may disappear between deployments or requests."
         )
     if _raw_db_url.startswith("postgres://"):
-        _raw_db_url = _raw_db_url.replace("postgres://", "postgresql+psycopg2://", 1)
-    elif _raw_db_url.startswith("postgresql://"):
-        _raw_db_url = _raw_db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
-    elif _raw_db_url.startswith("postgresql+psycopg://"):
-        _raw_db_url = _raw_db_url.replace("postgresql+psycopg://", "postgresql+psycopg2://", 1)
+        _raw_db_url = _raw_db_url.replace("postgres://", "postgresql://", 1)
     SQLALCHEMY_DATABASE_URI = _raw_db_url
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS  = {
