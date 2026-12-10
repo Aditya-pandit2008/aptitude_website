@@ -18,6 +18,3 @@ dependencies = [
     "psycopg2-binary>=2.9,<3.0",
     "requests>=2.31.0"
 ]
-
-[tool.vercel]
-entrypoint = "backend.app:app"
